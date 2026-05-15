@@ -6,13 +6,13 @@
     <title>Seu Hub de Transformação | Reginaldo Hsiao</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
             --gold: #D4AF37;
+            --gold-aged: #B8962E;
             --gold-light: #E6C158;
-            --gold-dark: #B8962E;
-            --gold-glow: rgba(212, 175, 55, 0.15);
+            --gold-dark: #9B7A1E;
             --black: #000000;
             --gray-950: #0A0A0A;
             --gray-900: #111111;
@@ -35,8 +35,8 @@
             padding: 60px 20px; 
             min-height: 100vh;
             background-image: 
-                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 175, 55, 0.08), transparent),
-                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(212, 175, 55, 0.05), transparent);
+                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(184, 150, 46, 0.06), transparent),
+                radial-gradient(ellipse 60% 40% at 80% 80%, rgba(184, 150, 46, 0.04), transparent);
         }
         
         .container { max-width: 1200px; margin: 0 auto; }
@@ -48,42 +48,46 @@
         }
         
         .logo-wrapper {
-            margin-bottom: 28px;
+            margin-bottom: 32px;
         }
         
         .logo {
             width: auto;
-            height: 80px;
+            height: 85px;
             margin: 0 auto;
-            filter: drop-shadow(0 8px 30px rgba(212, 175, 55, 0.25));
-            transition: all 0.4s ease;
+            filter: drop-shadow(0 10px 35px rgba(184, 150, 46, 0.3));
+            transition: all 0.5s ease;
         }
         
         .logo:hover {
-            filter: drop-shadow(0 12px 40px rgba(212, 175, 55, 0.4));
-            transform: scale(1.02);
+            filter: drop-shadow(0 15px 50px rgba(184, 150, 46, 0.5));
+            transform: scale(1.03);
         }
         
         .brand-line {
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--gold);
-            letter-spacing: 3.5px;
-            margin-top: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gold-aged);
+            letter-spacing: 4px;
+            margin-top: 24px;
             text-transform: uppercase;
         }
         
         .brand-line span {
-            margin: 0 8px;
+            margin: 0 10px;
             color: var(--gray-600);
+            font-weight: 400;
         }
         
         h1 { 
-            font-size: 56px; 
-            font-weight: 900; 
-            margin: 32px 0 16px;
-            line-height: 1.05;
-            letter-spacing: -1.5px;
+            font-family: 'Anton', sans-serif;
+            font-size: 68px; 
+            font-weight: 400;
+            margin: 36px 0 18px;
+            line-height: 0.95;
+            letter-spacing: -1px;
+            text-transform: uppercase;
             background: linear-gradient(180deg, var(--white) 0%, var(--gray-300) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -91,15 +95,16 @@
         }
         
         .subtitle { 
+            font-family: 'Montserrat', sans-serif;
             font-size: 17px; 
             color: var(--gray-400); 
             font-weight: 300;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.8px;
         }
         
         .grid { 
             display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); 
             gap: 32px;
             animation: fadeInUp 1.2s ease 0.3s both;
         }
@@ -107,7 +112,7 @@
         .card { 
             background: linear-gradient(145deg, var(--gray-900), var(--gray-950));
             border-radius: 20px; 
-            padding: 40px; 
+            padding: 42px; 
             border: 1px solid var(--gray-800);
             transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
             position: relative;
@@ -127,30 +132,30 @@
         }
         
         .card.unlocked { 
-            border: 1px solid rgba(212, 175, 55, 0.25);
+            border: 1px solid rgba(184, 150, 46, 0.3);
             background: linear-gradient(145deg, #141414, #0A0A0A);
         }
         
         .card.unlocked::before {
-            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            background: linear-gradient(90deg, transparent, var(--gold-aged), transparent);
             opacity: 1;
         }
         
         .card.unlocked:hover {
-            transform: translateY(-8px);
-            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-10px);
+            border-color: rgba(184, 150, 46, 0.6);
             box-shadow: 
-                0 25px 60px rgba(0, 0, 0, 0.6),
-                0 0 0 1px rgba(212, 175, 55, 0.15),
-                inset 0 1px 0 rgba(212, 175, 55, 0.08);
+                0 30px 70px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(184, 150, 46, 0.15),
+                inset 0 1px 0 rgba(184, 150, 46, 0.1);
         }
         
         .card.locked { 
-            opacity: 0.45;
+            opacity: 0.4;
         }
         
         .card.locked:hover {
-            opacity: 0.65;
+            opacity: 0.6;
             border-color: var(--gray-700);
         }
         
@@ -158,31 +163,34 @@
             display: flex; 
             justify-content: space-between; 
             align-items: flex-start; 
-            margin-bottom: 20px;
+            margin-bottom: 22px;
             gap: 16px;
         }
         
         .card-title { 
-            font-size: 26px; 
-            font-weight: 700;
-            line-height: 1.25;
-            letter-spacing: -0.8px;
+            font-family: 'Anton', sans-serif;
+            font-size: 32px; 
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
         }
         
         .status { 
+            font-family: 'Montserrat', sans-serif;
             padding: 8px 16px; 
             border-radius: 8px; 
-            font-size: 10px; 
+            font-size: 9px; 
             font-weight: 700;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
             white-space: nowrap;
             text-transform: uppercase;
         }
         
         .status.unlocked { 
-            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            background: linear-gradient(135deg, var(--gold-aged), var(--gold-dark));
             color: var(--black);
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+            box-shadow: 0 4px 18px rgba(184, 150, 46, 0.4);
         }
         
         .status.locked { 
@@ -192,16 +200,17 @@
         }
         
         .card-desc { 
+            font-family: 'Montserrat', sans-serif;
             color: var(--gray-400); 
-            margin-bottom: 36px; 
-            line-height: 1.75;
+            margin-bottom: 38px; 
+            line-height: 1.8;
             font-size: 15px;
             font-weight: 400;
         }
         
         .btn { 
             width: 100%; 
-            padding: 18px; 
+            padding: 19px; 
             border: none; 
             border-radius: 12px; 
             font-size: 13px; 
@@ -212,24 +221,24 @@
             text-align: center; 
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             text-transform: uppercase;
-            letter-spacing: 1.2px;
+            letter-spacing: 1.5px;
             font-family: 'Montserrat', sans-serif;
         }
         
         .btn-unlocked { 
-            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            background: linear-gradient(135deg, var(--gold-aged), var(--gold-dark));
             color: var(--black);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.25);
+            box-shadow: 0 8px 25px rgba(184, 150, 46, 0.3);
         }
         
         .btn-unlocked:hover { 
-            background: linear-gradient(135deg, var(--gold-light), var(--gold));
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, var(--gold), var(--gold-aged));
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(184, 150, 46, 0.5);
         }
         
         .btn-unlocked:active {
-            transform: translateY(-1px);
+            transform: translateY(-2px);
         }
         
         .btn-locked { 
@@ -239,22 +248,23 @@
         }
         
         .btn-locked:hover { 
-            background: var(--gold);
+            background: var(--gold-aged);
             color: var(--black);
-            border-color: var(--gold);
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+            border-color: var(--gold-aged);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(184, 150, 46, 0.35);
         }
         
         .footer { 
+            font-family: 'Montserrat', sans-serif;
             text-align: center; 
-            margin-top: 90px; 
-            padding-top: 40px; 
+            margin-top: 100px; 
+            padding-top: 45px; 
             border-top: 1px solid var(--gray-800); 
             color: var(--gray-500); 
             font-size: 12px;
             font-weight: 500;
-            letter-spacing: 0.8px;
+            letter-spacing: 1px;
         }
         
         @keyframes fadeIn {
@@ -263,17 +273,18 @@
         }
         
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(40px); }
+            from { opacity: 0; transform: translateY(50px); }
             to { opacity: 1; transform: translateY(0); }
         }
         
         @media (max-width: 768px) { 
             body { padding: 40px 16px; }
-            h1 { font-size: 38px; } 
+            h1 { font-size: 42px; } 
             .grid { grid-template-columns: 1fr; gap: 24px; }
             .card { padding: 32px 28px; }
-            .logo { height: 65px; }
-            .brand-line { font-size: 10px; letter-spacing: 2.5px; }
+            .logo { height: 70px; }
+            .brand-line { font-size: 9px; letter-spacing: 3px; }
+            .card-title { font-size: 28px; }
         }
     </style>
 </head>
