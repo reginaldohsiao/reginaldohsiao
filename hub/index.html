@@ -46,7 +46,7 @@
         }
         
         .logo-wrapper {
-            margin-bottom: 35px;
+            margin-bottom: 32px;
         }
         
         .logo {
@@ -56,9 +56,9 @@
             filter: drop-shadow(0 8px 40px rgba(196, 165, 80, 0.25));
         }
         
-        .brand-line {
+        .brand-name {
             font-family: 'Montserrat', sans-serif;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 600;
             color: var(--gold-aged);
             letter-spacing: 4px;
@@ -66,10 +66,14 @@
             text-transform: uppercase;
         }
         
-        .brand-line span {
-            margin: 0 12px;
-            color: var(--gray-600);
-            font-weight: 400;
+        .brand-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--gold-aged);
+            letter-spacing: 3.5px;
+            margin-top: 8px;
+            text-transform: uppercase;
         }
         
         h1 { 
@@ -236,11 +240,14 @@
         
         @media (max-width: 768px) { 
             body { padding: 40px 16px; }
-            h1 { font-size: 48px; } 
+            h1 { font-size: 48px; margin: 32px 0 16px; } 
             .card { padding: 36px 30px; }
             .logo { height: 75px; }
-            .brand-line { font-size: 10px; letter-spacing: 3px; }
+            .brand-name { font-size: 11px; letter-spacing: 3px; margin-top: 24px; }
+            .brand-title { font-size: 10px; letter-spacing: 3px; margin-top: 6px; }
             .card-title { font-size: 32px; }
+            .subtitle { font-size: 16px; }
+            .header { margin-bottom: 60px; }
         }
     </style>
 </head>
@@ -250,9 +257,8 @@
             <div class="logo-wrapper">
                 <img src="logo.png" alt="Reginaldo Hsiao" class="logo">
             </div>
-            <div class="brand-line">
-                REGINALDO HSIAO <span>|</span> MENTOR & TERAPEUTA
-            </div>
+            <div class="brand-name">REGINALDO HSIAO</div>
+            <div class="brand-title">MENTOR & TERAPEUTA</div>
             <h1>Seu Hub de Transformação</h1>
             <p class="subtitle">Seu progresso. Seu ritmo. Sua evolução.</p>
         </div>
@@ -285,13 +291,13 @@
                 <a href="#" class="btn btn-locked" id="btn-triade">Quero resolver isso na raiz</a>
             </div>
             
-            <div class="card" id="card-processo">
+            <div class="card" id="card-sessoes">
                 <div class="card-header">
                     <div class="card-title">Processo<br>Terapêutico</div>
-                    <div class="status" id="status-processo">🔒 Bloqueado</div>
+                    <div class="status" id="status-sessoes">🔒 Bloqueado</div>
                 </div>
                 <p class="card-desc">Atendimento 1:1 comigo pra desbloquear pontos cegos, quebrar travas profundas e acelerar sua transformação em semanas ao invés de anos.</p>
-                <a href="#" class="btn btn-locked" id="btn-processo">Quero atendimento individual</a>
+                <a href="#" class="btn btn-locked" id="btn-sessoes">Quero atendimento individual</a>
             </div>
         </div>
         
@@ -309,7 +315,7 @@
             mapa: 'https://pay.kiwify.com.br/checkout-mapa',
             reset: 'https://pay.kiwify.com.br/checkout-reset',
             triade: 'https://pay.kiwify.com.br/checkout-triade',
-            processo: 'https://pay.kiwify.com.br/checkout-processo'
+            sessoes: 'https://pay.kiwify.com.br/checkout-sessoes'
         };
         // ==========================================
         
@@ -351,10 +357,10 @@
             document.getElementById('btn-triade').href = LINKS_CHECKOUT.triade;
         }
         
-        if (produtosLiberados.includes('processo')) {
-            desbloquearCard('processo', LINK_ACADEMIA);
+        if (produtosLiberados.includes('sessoes')) {
+            desbloquearCard('sessoes', LINK_ACADEMIA);
         } else {
-            document.getElementById('btn-processo').href = LINKS_CHECKOUT.processo;
+            document.getElementById('btn-sessoes').href = LINKS_CHECKOUT.sessoes;
         }
     </script>
 </body>
