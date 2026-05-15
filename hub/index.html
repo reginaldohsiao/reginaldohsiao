@@ -1,8 +1,104 @@
-// ========== TROCA SÓ ISSO AQUI ==========
-const LINK_ACADEMIA = 'https://pay.kiwify.com.br/LINK-DA-SUA-AREA-DE-MEMBROS';
-const LINKS_CHECKOUT = {
-  triade: 'https://pay.kiwify.com.br/checkout-triade',
-  reset: 'https://pay.kiwify.com.br/checkout-reset', 
-  sessoes: 'https://pay.kiwify.com.br/checkout-sessoes'
-};
-// =========================================
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Hub de Transformação | Reginaldo Hsiao</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #000000;
+            color: #FFF;
+            padding: 40px 20px;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 50%, #1a0f1f 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, #0f1a1a 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, #1a1a0f 0%, transparent 50%);
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.6s ease;
+        }
+        
+        .logo {
+            font-size: 18px;
+            font-weight: 600;
+            color: #888;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+        
+        h1 { 
+            font-size: 52px; 
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #FFF 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle { 
+            font-size: 18px;
+            color: #AAA; 
+            font-weight: 400;
+        }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); 
+            gap: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        .card {
+            background: linear-gradient(145deg, #141414, #0A0A0A);
+            border-radius: 20px;
+            padding: 35px;
+            border: 2px solid #222;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #333, transparent);
+            transition: all 0.4s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #444;
+        }
+        
+        .card.unlocked { 
+            border-color: #00FF88;
+            box-shadow: 0 10px 40px rgba(0,255,136,0.15);
+        }
+        
+        .card.unlocked::before {
+            background: linear-gradient(90deg, transparent, #00FF88, transparent);
+        }
+        
+        .card.unlocked:hover {
+            box-shadow: 0 15px 60px rgba(0,255,136,0.3);
+            transform: translateY(-12px) scale(1.02);
+        }
+        
+       
