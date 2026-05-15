@@ -38,7 +38,7 @@
                 radial-gradient(ellipse 60% 40% at 80% 80%, rgba(196, 165, 80, 0.03), transparent);
         }
         
-        .container { max-width: 1280px; margin: 0 auto; }
+        .container { max-width: 1400px; margin: 0 auto; }
         
         .header { 
             text-align: center; 
@@ -92,7 +92,7 @@
         
         .grid { 
             display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
+            grid-template-columns: repeat(2, 1fr); 
             gap: 36px;
         }
         
@@ -258,31 +258,40 @@
         </div>
         
         <div class="grid">
-            <div class="card" id="card-triade">
+            <div class="card" id="card-mapa">
                 <div class="card-header">
-                    <div class="card-title">Tríade<br>Terapêutica</div>
-                    <div class="status" id="status-triade">🔒 Bloqueado</div>
+                    <div class="card-title">Mapa da<br>Trava</div>
+                    <div class="status" id="status-mapa">🔒 Bloqueado</div>
                 </div>
-                <p class="card-desc">Método completo pra quebrar padrões de autossabotagem e reprogramar sua mente pra resultado. O protocolo que eu uso nos meus clientes de 6 dígitos.</p>
-                <a href="#" class="btn btn-locked" id="btn-triade">Desbloquear por R$ 197</a>
+                <p class="card-desc">Descubra em 5 minutos qual padrão emocional está impedindo sua execução. O diagnóstico é gratuito. O mapa completo com PDF e direcionamento custa R$ 47.</p>
+                <a href="#" class="btn btn-locked" id="btn-mapa">Quero destravar minha execução</a>
             </div>
             
             <div class="card" id="card-reset">
                 <div class="card-header">
-                    <div class="card-title">Reset<br>Emocional<br>7D</div>
+                    <div class="card-title">Reset da<br>Autossabotagem</div>
                     <div class="status" id="status-reset">🔒 Bloqueado</div>
                 </div>
-                <p class="card-desc">Protocolo intensivo de 7 dias pra resetar ansiedade, limpar traumas emocionais e voltar pro seu centro de poder. Resultado em 1 semana.</p>
-                <a href="#" class="btn btn-locked" id="btn-reset">Desbloquear por R$ 97</a>
+                <p class="card-desc">Protocolo intensivo pra resetar ansiedade, limpar traumas emocionais e voltar pro seu centro de poder. Elimine a autossabotagem pela raiz.</p>
+                <a href="#" class="btn btn-locked" id="btn-reset">Quero clareza e direção</a>
             </div>
             
-            <div class="card" id="card-sessoes">
+            <div class="card" id="card-triade">
                 <div class="card-header">
-                    <div class="card-title">Sessões<br>Individuais</div>
-                    <div class="status" id="status-sessoes">🔒 Bloqueado</div>
+                    <div class="card-title">Tríade do<br>Desbloqueio</div>
+                    <div class="status" id="status-triade">🔒 Bloqueado</div>
+                </div>
+                <p class="card-desc">Método completo pra quebrar padrões de autossabotagem e reprogramar sua mente pra resultado. O protocolo que eu uso nos meus clientes de 6 dígitos.</p>
+                <a href="#" class="btn btn-locked" id="btn-triade">Quero resolver isso na raiz</a>
+            </div>
+            
+            <div class="card" id="card-processo">
+                <div class="card-header">
+                    <div class="card-title">Processo<br>Terapêutico</div>
+                    <div class="status" id="status-processo">🔒 Bloqueado</div>
                 </div>
                 <p class="card-desc">Atendimento 1:1 comigo pra desbloquear pontos cegos, quebrar travas profundas e acelerar sua transformação em semanas ao invés de anos.</p>
-                <a href="#" class="btn btn-locked" id="btn-sessoes">Desbloquear por R$ 497</a>
+                <a href="#" class="btn btn-locked" id="btn-processo">Quero atendimento individual</a>
             </div>
         </div>
         
@@ -293,13 +302,14 @@
     
     <script>
         // ==========================================
-        // TROCA SÓ ESSAS 4 LINHAS AQUI, MANCEBO!
+        // TROCA SÓ ESSAS 5 LINHAS AQUI, MANCEBO!
         // ==========================================
         const LINK_ACADEMIA = 'https://pay.kiwify.com.br/LINK-DA-SUA-AREA-DE-MEMBROS';
         const LINKS_CHECKOUT = {
-            triade: 'https://pay.kiwify.com.br/checkout-triade',
+            mapa: 'https://pay.kiwify.com.br/checkout-mapa',
             reset: 'https://pay.kiwify.com.br/checkout-reset',
-            sessoes: 'https://pay.kiwify.com.br/checkout-sessoes'
+            triade: 'https://pay.kiwify.com.br/checkout-triade',
+            processo: 'https://pay.kiwify.com.br/checkout-processo'
         };
         // ==========================================
         
@@ -323,10 +333,10 @@
             btn.href = link;
         }
         
-        if (produtosLiberados.includes('triade')) {
-            desbloquearCard('triade', LINK_ACADEMIA);
+        if (produtosLiberados.includes('mapa')) {
+            desbloquearCard('mapa', LINK_ACADEMIA);
         } else {
-            document.getElementById('btn-triade').href = LINKS_CHECKOUT.triade;
+            document.getElementById('btn-mapa').href = LINKS_CHECKOUT.mapa;
         }
         
         if (produtosLiberados.includes('reset')) {
@@ -335,10 +345,16 @@
             document.getElementById('btn-reset').href = LINKS_CHECKOUT.reset;
         }
         
-        if (produtosLiberados.includes('sessoes')) {
-            desbloquearCard('sessoes', LINK_ACADEMIA);
+        if (produtosLiberados.includes('triade')) {
+            desbloquearCard('triade', LINK_ACADEMIA);
         } else {
-            document.getElementById('btn-sessoes').href = LINKS_CHECKOUT.sessoes;
+            document.getElementById('btn-triade').href = LINKS_CHECKOUT.triade;
+        }
+        
+        if (produtosLiberados.includes('processo')) {
+            desbloquearCard('processo', LINK_ACADEMIA);
+        } else {
+            document.getElementById('btn-processo').href = LINKS_CHECKOUT.processo;
         }
     </script>
 </body>
