@@ -25,88 +25,108 @@
             --white: #FFFFFF;
         }
         
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
         
         body { 
             font-family: 'Montserrat', sans-serif; 
             background: var(--black); 
             color: var(--white); 
-            padding: 60px 20px; 
+            padding: 60px 16px; 
             min-height: 100vh;
             background-image: 
                 radial-gradient(ellipse 80% 50% at 50% -20%, rgba(196, 165, 80, 0.06), transparent),
                 radial-gradient(ellipse 60% 40% at 80% 80%, rgba(196, 165, 80, 0.03), transparent);
         }
         
-        .container { max-width: 1400px; margin: 0 auto; }
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto;
+            width: 100%;
+        }
         
         .header { 
             text-align: center; 
-            margin-bottom: 80px;
+            margin-bottom: 60px;
+            padding: 0 10px;
         }
         
         .logo-wrapper {
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
         
         .logo {
             width: auto;
-            height: 90px;
+            height: 80px;
+            max-width: 90%;
             margin: 0 auto;
             filter: drop-shadow(0 8px 40px rgba(196, 165, 80, 0.25));
         }
         
         .brand-name {
             font-family: 'Montserrat', sans-serif;
-            font-size: 13px;
+            font-size: clamp(10px, 2.5vw, 13px);
             font-weight: 600;
             color: var(--gold-aged);
             letter-spacing: 4px;
-            margin-top: 28px;
+            margin-top: 24px;
             text-transform: uppercase;
         }
         
         .brand-title {
             font-family: 'Montserrat', sans-serif;
-            font-size: 12px;
+            font-size: clamp(9px, 2.2vw, 12px);
             font-weight: 500;
             color: var(--gold-aged);
             letter-spacing: 3.5px;
-            margin-top: 8px;
+            margin-top: 6px;
             text-transform: uppercase;
         }
         
         h1 { 
             font-family: 'Bebas Neue', sans-serif;
-            font-size: 82px; 
+            font-size: clamp(42px, 12vw, 82px);
             font-weight: 400;
-            margin: 40px 0 20px;
+            margin: 32px 0 16px;
             line-height: 0.9;
             letter-spacing: 1px;
             text-transform: uppercase;
+            padding: 0 10px;
         }
         
         .subtitle { 
             font-family: 'Montserrat', sans-serif;
-            font-size: 18px; 
+            font-size: clamp(14px, 3.5vw, 18px);
             color: var(--gray-400); 
             font-weight: 300;
             letter-spacing: 0.5px;
+            padding: 0 20px;
         }
         
         .grid { 
             display: grid; 
             grid-template-columns: repeat(2, 1fr); 
-            gap: 36px;
+            gap: 24px;
+            width: 100%;
         }
         
         .card { 
             background: var(--gray-900);
-            border-radius: 24px; 
-            padding: 45px; 
+            border-radius: 20px; 
+            padding: 32px 24px; 
             border: 1px solid var(--gray-800);
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
             position: relative;
+            width: 100%;
+            min-width: 0;
         }
         
         .card.unlocked { 
@@ -116,12 +136,8 @@
         }
         
         .card.unlocked:hover {
-            transform: translateY(-8px);
+            transform: translateY(-6px);
             border-color: rgba(196, 165, 80, 0.7);
-            box-shadow: 
-                0 30px 80px rgba(0, 0, 0, 0.7),
-                0 0 0 1px rgba(196, 165, 80, 0.3),
-                inset 0 1px 0 rgba(196, 165, 80, 0.1);
         }
         
         .card.locked { 
@@ -136,28 +152,33 @@
             display: flex; 
             justify-content: space-between; 
             align-items: flex-start; 
-            margin-bottom: 24px;
-            gap: 20px;
+            margin-bottom: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         
         .card-title { 
             font-family: 'Bebas Neue', sans-serif;
-            font-size: 38px; 
+            font-size: clamp(28px, 7vw, 38px);
             font-weight: 400;
             line-height: 0.95;
             letter-spacing: 1px;
             text-transform: uppercase;
+            flex: 1;
+            min-width: 0;
+            word-break: break-word;
         }
         
         .status { 
             font-family: 'Montserrat', sans-serif;
-            padding: 9px 18px; 
+            padding: 7px 14px; 
             border-radius: 8px; 
-            font-size: 9px; 
+            font-size: 8px; 
             font-weight: 700;
-            letter-spacing: 1.3px;
+            letter-spacing: 1.2px;
             white-space: nowrap;
             text-transform: uppercase;
+            flex-shrink: 0;
         }
         
         .status.unlocked { 
@@ -175,18 +196,18 @@
         .card-desc { 
             font-family: 'Montserrat', sans-serif;
             color: var(--gray-400); 
-            margin-bottom: 40px; 
-            line-height: 1.8;
-            font-size: 15px;
+            margin-bottom: 32px; 
+            line-height: 1.7;
+            font-size: 14px;
             font-weight: 400;
         }
         
         .btn { 
             width: 100%; 
-            padding: 20px; 
+            padding: 18px 16px; 
             border: none; 
-            border-radius: 14px; 
-            font-size: 13px; 
+            border-radius: 12px; 
+            font-size: 12px; 
             font-weight: 700; 
             cursor: pointer; 
             text-decoration: none; 
@@ -194,7 +215,7 @@
             text-align: center; 
             transition: all 0.3s ease;
             text-transform: uppercase;
-            letter-spacing: 1.8px;
+            letter-spacing: 1.5px;
             font-family: 'Montserrat', sans-serif;
         }
         
@@ -206,7 +227,7 @@
         
         .btn-unlocked:hover { 
             background: var(--gold);
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             box-shadow: 0 15px 40px rgba(196, 165, 80, 0.5);
         }
         
@@ -225,29 +246,27 @@
         .footer { 
             font-family: 'Montserrat', sans-serif;
             text-align: center; 
-            margin-top: 100px; 
-            padding-top: 50px; 
+            margin-top: 80px; 
+            padding-top: 40px; 
             border-top: 1px solid var(--gray-800); 
             color: var(--gray-500); 
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 500;
             letter-spacing: 1px;
+            padding-left: 16px;
+            padding-right: 16px;
         }
         
         @media (max-width: 1024px) {
-            .grid { grid-template-columns: 1fr; }
+            .grid { grid-template-columns: 1fr; gap: 20px; }
         }
         
-        @media (max-width: 768px) { 
-            body { padding: 40px 16px; }
-            h1 { font-size: 48px; margin: 32px 0 16px; } 
-            .card { padding: 36px 30px; }
-            .logo { height: 75px; }
-            .brand-name { font-size: 11px; letter-spacing: 3px; margin-top: 24px; }
-            .brand-title { font-size: 10px; letter-spacing: 3px; margin-top: 6px; }
-            .card-title { font-size: 32px; }
-            .subtitle { font-size: 16px; }
-            .header { margin-bottom: 60px; }
+        @media (max-width: 480px) { 
+            body { padding: 40px 12px; }
+            .header { margin-bottom: 50px; }
+            .logo { height: 70px; }
+            .card { padding: 28px 20px; }
+            .card-header { gap: 10px; }
         }
     </style>
 </head>
